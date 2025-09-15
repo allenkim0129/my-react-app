@@ -1,0 +1,64 @@
+/* in App.css or a dedicated stylesheet */
+
+/* Make sure root layout supports full height */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.video-feed, .game-feed {
+  height: calc(100vh - 56px /* bottom nav */ - 48px /* top tabs or header */);
+  overflow-y: auto;
+}
+
+.sticky-top {
+  z-index: 1000;
+}
+
+.fixed-bottom {
+  z-index: 1000;
+}
+
+/* optional: dark overlay gradient for floating buttons background contrast */
+.floating-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  /* gradient overlay to help buttons stand out */
+  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+  pointer-events: none;
+}
+.floating-buttons {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: auto; /* allow interaction */
+}
+
+.page-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Scales to fill space between fixed top & bottom */
+.scaled-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 60px; /* avoid being hidden behind bottom nav */
+}
